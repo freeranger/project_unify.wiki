@@ -23,9 +23,11 @@ Once your chosen development environment is prepared, (see below), you will need
     1. `bundle exec rake db:create`
     2. `bundle exec rake db:migrate`
     3. `bundle exec rake db:seed`
-8. Make sure all the tests are passing:
-   `bundle exec rake`
-9. Go code!
+8. Make sure all the unit tests are passing:
+   `bundle exec rake spec`
+9. Make sure all the accpetance tests are passing:
+   `bundle exec rake cucumber`
+10. Go code!
 
 ### Setup on c9.io
 1. Create a new workspace using the "Custom" template and let c9 create your instance.
