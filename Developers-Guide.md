@@ -6,22 +6,23 @@ This is your own repo where you will push code you work on (unless you create ad
 Once your chosen development environment is prepared, you will need to get the repo to your machine as follows:
 
 1. `git clone git@github.com:<yourusername>/project_unify.git`
-2. Add an upstream remote to the main Unify repo: `git remote add upstream https://github.com/AgileVentures/project_unify` for when you want to pull in code from there.
+2. Add an upstream remote to the main Unify repo from the repository directory: 
+`git remote add upstream https://github.com/AgileVentures/project_unify` for when you want to pull in code from there.
 3. Switch to the develop branch: `git branch develop`
 4. Pull the code down from the remote repo: `git pull origin develop`
 5. It is always good practise to ensure you have the latest code from the main repo's develop branch incase your own is not up to date, so `git pull upstream develop`
 6. Now install all the gems with `bundle install --without production`
-7. Make sure all the tests are passing: `bundle exec rake`
-8. Make sure all the tests are passing: `vu
+7. Set up the database:
+    1. `bundle exec rake db:create`
+    2. `bundle exec rake db:migrate`
+    3. `bundle exec rake db:seed`
+8. Make sure all the tests are passing: `bundle exec rake`
 
 ### Setup on c9.io
 1. Create a new workspace using the "Custom" template and let c9 create your instance.
-2. postgres is already installed in all c9 instances, but you have to start it: `sudo service postgresql start`
-3. You need to set up the user "postgres": `sudo sudo -u postgres psql` which takes you into a psql command prompt
-3. 1. `\password postgres`
-3. 2. (enter your new password twice)
-3. 3. `\q` to quit back to the command prompt
-bundle exec rake db:prepare:test
-2. Add an upstream remote to the main Unify repo: `git remote add upstream https://github.com/AgileVentures/project_unify`
-2. Switch to the develop branch: `git branch develop`
-3. Pull the code down: `git pull origin develop`
+2. postgres is already installed in all c9 instances, but you have to configure it:
+    1. `sudo sed -i 's/local[ ]*all[ ]*postgres[ ]*peer/local all postgres peer map=basic/' /etc/postgresql/9.3/main/pg_hba.conf`
+    2. `sudo sed -i "$ a\basic $USER postgres" /etc/postgresql/9.3/main/pg_ident.conf`
+    3. `sudo /etc/init.d/postgresql restart`
+    4. Edit config/database.yml to add `template: template0` to the "default: &default" section, to get rid of a character set error
+
